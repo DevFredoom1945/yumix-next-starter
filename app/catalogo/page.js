@@ -1,0 +1,22 @@
+import { products } from '@/lib/data';
+import Link from 'next/link';
+
+export default function Catalogo() {
+  return (
+    <section>
+      <h2 style={{fontSize:24}}>Catálogo (demo)</h2>
+      <div style={{display:'grid', gridTemplateColumns:'repeat(auto-fill, minmax(220px,1fr))', gap:16, marginTop:16}}>
+        {products.map(p => (
+          <article key={p.id} style={{border:'1px solid #eee', borderRadius:12, padding:12}}>
+            <div style={{height:140, background:'#fafafa', borderRadius:8, display:'grid', placeItems:'center'}}>
+              <span style={{fontSize:12, color:'#666'}}>Imagen</span>
+            </div>
+            <h3 style={{fontSize:16, margin:'8px 0 4px'}}>{p.name}</h3>
+            <p style={{margin:0, color:'#555'}}>${"{:,.0f}".format(0).replace(",", ".")}{p.price.toLocaleString('es-CO')}</p>
+            <Link href={`/producto/${p.slug}`} style={{display:'inline-block', marginTop:8}}>Ver</Link>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
