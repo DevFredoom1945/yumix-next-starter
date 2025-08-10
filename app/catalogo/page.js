@@ -12,7 +12,7 @@ export default function Catalogo() {
               <span style={{fontSize:12, color:'#666'}}>Imagen</span>
             </div>
             <h3 style={{fontSize:16, margin:'8px 0 4px'}}>{p.name}</h3>
-            <p style={{margin:0, color:'#555'}}>${"{:,.0f}".format(0).replace(",", ".")}{p.price.toLocaleString('es-CO')}</p>
+            <p style={{margin:0, color:'#555'}}>${p.price.toLocaleString('es-CO')}</p>
             <Link href={`/producto/${p.slug}`} style={{display:'inline-block', marginTop:8}}>Ver</Link>
           </article>
         ))}
